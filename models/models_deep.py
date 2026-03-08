@@ -334,11 +334,6 @@ def nbeats_dropout_forecast(series, horizon, seasonal_period):
     return nbeats_forecast(series, horizon, seasonal_period, dropout=0.1)
 
 
-def nbeats_mae_forecast(series, horizon, seasonal_period):
-    """N-BEATS trained with MAE loss instead of MSE."""
-    return nbeats_forecast(series, horizon, seasonal_period, loss_fn='mae')
-
-
 def nbeats_cosine_forecast(series, horizon, seasonal_period):
     """N-BEATS with cosine annealing LR scheduler."""
     return nbeats_forecast(series, horizon, seasonal_period, scheduler='cosine')
@@ -347,12 +342,6 @@ def nbeats_cosine_forecast(series, horizon, seasonal_period):
 def nbeats_clipgrad_forecast(series, horizon, seasonal_period):
     """N-BEATS with gradient clipping (norm=1.0)."""
     return nbeats_forecast(series, horizon, seasonal_period, grad_clip=1.0)
-
-
-def nbeats_best_forecast(series, horizon, seasonal_period):
-    """N-BEATS combining: dropout + MAE loss + cosine scheduler + grad clipping."""
-    return nbeats_forecast(series, horizon, seasonal_period,
-                           dropout=0.1, loss_fn='mae', scheduler='cosine', grad_clip=1.0)
 
 
 # ---------------------------------------------------------------------------
@@ -541,10 +530,7 @@ NBEATS_VERSIONS = {
     "NBEATS_Dropout":  nbeats_dropout_forecast,   # dropout=0.1
     "NBEATS_ClipGrad": nbeats_clipgrad_forecast,  # grad clip norm=1.0
     # Loss / optimiser
-    "NBEATS_MAE":      nbeats_mae_forecast,       # MAE loss
     "NBEATS_Cosine":   nbeats_cosine_forecast,    # cosine LR annealing
-    # Combined
-    "NBEATS_Best":     nbeats_best_forecast,      # dropout + MAE + cosine + clip
 }
 
 
